@@ -1,11 +1,10 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
-![Status](https://img.shields.io/badge/status-beta-yellow.svg)
 
 # Energy Rows Card
 
 **Read this in other languages:** [Français](README.fr.md) | [English](README.md)
 
-Two compact Home Assistant cards, one row per device: **Power Rows** shows when each device draws power, **Battery Rows** shows battery levels and spots the devices that have gone silent.
+Two compact Home Assistant cards, one row per device: **Power Rows** shows when each device draws power, **Battery Rows** tells the batteries that are really dead from those that only say so.
 
 ## ✨ Features
 
@@ -21,10 +20,12 @@ Two compact Home Assistant cards, one row per device: **Power Rows** shows when 
 
 ![Battery Rows with a glass theme, light and dark](images/battery-rows.png)
 
+**Why a temperature curve on a battery card?** Many temperature sensors report 0 % while they still have months to run, sometimes a year. Home Assistant flags them as low battery by default: a false alarm. The curve settles it: if the temperature still moves, the sensor is alive and its battery can wait.
+
 * **No list to write**: every device with a battery level in % is found automatically, except phones.
 * **Level at a glance**: the bar and the icon fade as the battery drains; the accent color marks 40 % and below; lowest levels first.
-* **Temperature on top**: when the device has a temperature sensor, its last days are drawn over the bar.
-* **Silent devices first** (⚠️): the battery level often stays frozen when a device dies. The card looks at its last sign of life instead.
+* **Proof of life**: the last days of temperature are drawn over the bar of each device that measures it.
+* **Silent devices first** (⚠️): the opposite trap, a dead device whose level stays frozen at a reassuring value. The card relies on its last sign of life, not on the level.
 
 Both follow your theme: colors, corners, reflections, light or dark.
 
@@ -43,9 +44,6 @@ Download **Energy Rows Card**, then reload the page (Ctrl+F5, or clear the app c
 3. Add the URL of this repository: `https://github.com/ebozonne/energy-rows-card`, type **Dashboard**.
 4. Search for **Energy Rows Card** in HACS and click **Download**.
 5. Reload the page.
-
-> [!NOTE]
-> While the cards are in beta, enable the pre-releases for this repository in HACS to see the beta versions.
 
 **Manually:** copy `dist/energy-rows-card.js` to `/config/www/`, then **Settings → Dashboards → ⋮ → Resources → Add resource**: URL `/local/energy-rows-card.js`, type **JavaScript module**.
 

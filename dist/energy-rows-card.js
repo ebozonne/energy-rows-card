@@ -21,7 +21,7 @@
  *     pmax: 2180                   # optional, rated power in W = top of the color scale
  *                                  # (default: highest power in the period shown)
  */
-const PRC_VERSION = '0.7.0b2';
+const PRC_VERSION = '0.7.0';
 const PRC_BINS = 480;                    // points per curve
 const PRC_REFRESH_MS = 10 * 60 * 1000;   // history reload
 const PRC_REDRAW_MS = 10 * 1000;         // live redraw, at most

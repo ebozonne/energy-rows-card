@@ -1,11 +1,10 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
-![Statut](https://img.shields.io/badge/statut-b%C3%AAta-yellow.svg)
 
 # Energy Rows Card
 
 **Lire dans une autre langue :** [Français](README.fr.md) | [English](README.md)
 
-Deux cartes Home Assistant compactes, une ligne par appareil : **Power Rows** montre quand chaque appareil consomme, **Battery Rows** montre le niveau des piles et repère les appareils devenus muets.
+Deux cartes Home Assistant compactes, une ligne par appareil : **Power Rows** montre quand chaque appareil consomme, **Battery Rows** distingue les piles vraiment mortes de celles qui le prétendent.
 
 ## ✨ Fonctionnalités
 
@@ -21,10 +20,12 @@ Deux cartes Home Assistant compactes, une ligne par appareil : **Power Rows** mo
 
 ![Battery Rows avec un thème « verre », en clair et en sombre](images/battery-rows.png)
 
+**Pourquoi une courbe de température sur une carte de piles ?** Beaucoup de capteurs de température annoncent 0 % alors qu'il leur reste des mois de fonctionnement, parfois un an. Home Assistant les signale par défaut en batterie faible : une fausse alerte. La courbe tranche : si la température bouge encore, le capteur est vivant et sa pile peut attendre.
+
 * **Aucune liste à écrire** : tous les appareils avec un niveau de batterie en % sont trouvés automatiquement, sauf les téléphones.
 * **Niveau d'un coup d'œil** : la barre et l'icône s'effacent quand la pile se vide ; la couleur d'accent signale 40 % et moins ; les plus faibles en premier.
-* **Température par-dessus** : si l'appareil a un capteur de température, ses derniers jours sont tracés sur la barre.
-* **Appareils muets en tête** (⚠️) : le niveau de batterie reste souvent figé quand un appareil meurt. La carte regarde plutôt son dernier signe de vie.
+* **Preuve de vie** : les derniers jours de température sont tracés sur la barre de chaque appareil qui la mesure.
+* **Appareils muets en tête** (⚠️) : le piège inverse, un appareil mort dont le niveau reste figé à une valeur rassurante. La carte se fie à son dernier signe de vie, pas au niveau.
 
 Les deux suivent votre thème : couleurs, arrondis, reflets, clair ou sombre.
 
@@ -43,9 +44,6 @@ Téléchargez **Energy Rows Card**, puis rechargez la page (Ctrl+F5, ou videz le
 3. Ajoutez l'URL de ce dépôt : `https://github.com/ebozonne/energy-rows-card`, type **Tableau de bord**.
 4. Cherchez **Energy Rows Card** dans HACS et cliquez sur **Télécharger**.
 5. Rechargez la page.
-
-> [!NOTE]
-> Tant que les cartes sont en bêta, activez les pré-versions de ce dépôt dans HACS pour voir les versions bêta.
 
 **À la main :** copiez `dist/energy-rows-card.js` dans `/config/www/`, puis **Paramètres → Tableaux de bord → ⋮ → Ressources → Ajouter une ressource** : URL `/local/energy-rows-card.js`, type **Module JavaScript**.
 
