@@ -11,9 +11,7 @@ Two compact Home Assistant cards, one row per device: **Power Rows** shows when 
 
 ### Power Rows (`custom:power-rows-card`)
 
-![Power Rows, light and dark (simulated data)](images/power-rows.png)
-
-*Simulated data.*
+![Power Rows with a glass theme over 7 days: live values (light), values under the pointer (dark)](images/power-rows.png)
 
 * **Color follows the load**: black, violet, red, yellow, then white at the rated power of each device.
 * **Comparable rows**: one time axis and one height scale for all, nights shaded.
@@ -102,7 +100,7 @@ The icon is the one set on the battery entity in Home Assistant.
 ## 🔋 How silent devices are detected
 
 * **With a "last seen" sensor** (`sensor.*_last_seen` on the same device): silent after `dead_after` hours without contact. This survives restarts and covers every device, remotes included.
-* **Without it**: silent when the temperature has not changed for 24 hours. Devices without a temperature sensor are not watched.
+* **Without it**: silent when the temperature has not changed for 24 hours; the time shown stops at the period loaded (`> 3 days`). Devices without a temperature sensor are not watched.
 
 With Zigbee2MQTT, set **Settings → Advanced → Last seen** to `ISO_8601` and restart it, then enable the *Last seen* entities in Home Assistant (they are disabled by default).
 

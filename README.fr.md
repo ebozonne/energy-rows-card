@@ -11,9 +11,7 @@ Deux cartes Home Assistant compactes, une ligne par appareil : **Power Rows** mo
 
 ### Power Rows (`custom:power-rows-card`)
 
-![Power Rows, en clair et en sombre (données simulées)](images/power-rows.png)
-
-*Données simulées.*
+![Power Rows avec un thème « verre » sur 7 jours : valeurs en direct (clair), valeurs sous le curseur (sombre)](images/power-rows.png)
 
 * **La couleur suit la charge** : noir, violet, rouge, jaune, puis blanc à la puissance nominale de chaque appareil.
 * **Lignes comparables** : même axe du temps et même échelle de hauteur, nuits ombrées.
@@ -102,7 +100,7 @@ L'icône est celle définie sur l'entité de batterie dans Home Assistant.
 ## 🔋 Comment les appareils muets sont détectés
 
 * **Avec un capteur « last seen »** (`sensor.*_last_seen` sur le même appareil) : muet après `dead_after` heures sans contact. Ce repère résiste aux redémarrages et couvre tous les appareils, télécommandes comprises.
-* **Sans lui** : muet quand la température n'a pas changé depuis 24 heures. Les appareils sans capteur de température ne sont pas surveillés.
+* **Sans lui** : muet quand la température n'a pas changé depuis 24 heures ; la durée affichée s'arrête à la période chargée (`> 3 j`). Les appareils sans capteur de température ne sont pas surveillés.
 
 Avec Zigbee2MQTT, réglez **Settings → Advanced → Last seen** sur `ISO_8601` et redémarrez-le, puis activez les entités *Last seen* dans Home Assistant (désactivées par défaut).
 

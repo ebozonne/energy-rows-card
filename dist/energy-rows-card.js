@@ -21,7 +21,7 @@
  *     pmax: 2180                   # optional, rated power in W = top of the color scale
  *                                  # (default: highest power in the period shown)
  */
-const PRC_VERSION = '0.7.0b1';
+const PRC_VERSION = '0.7.0b2';
 const PRC_BINS = 480;                    // points per curve
 const PRC_REFRESH_MS = 10 * 60 * 1000;   // history reload
 const PRC_REDRAW_MS = 10 * 1000;         // live redraw, at most
@@ -73,7 +73,8 @@ svg { display: block; width: 100%; height: calc(var(--h) - 5px); align-self: end
 .axis { position: relative; height: 18px; margin: 0 var(--v) 0 0; border-top: 1px solid var(--divider-color);
   color: var(--secondary-text-color); font-size: 12px; }
 .axis span { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; }
-.axis .now { background: var(--ha-card-background, var(--card-background-color)); color: var(--primary-text-color); padding: 0 4px; z-index: 1; }
+.axis:has(.now:not([hidden])) span:not(.now) { visibility: hidden; } /* a transparent theme cannot mask them */
+.axis .now { color: var(--primary-text-color); padding: 0 4px; z-index: 1; }
 .msg { color: var(--error-color); font-size: 12px; }
 @container (max-width: 420px) {
   ha-card { padding: 10px 12px 6px; --l: 94px; --v: 60px; font-size: 13px; }
@@ -476,9 +477,9 @@ class BatteryRowsCard extends HTMLElement {
   /** Hours since the last sign of life; null = unknown. */
   _silence(row) {
     const seen = Date.parse(row.st.seen?.state);
-    if (Number.isFinite(seen)) return { h: (Date.now() - seen) / 3600000, limit: Number(this._config.dead_after) };
+    if (Number.isFinite(seen)) return { h: (Date.now() - seen) / 3600000, limit: Number(this._config.dead_after), more: '' };
     // A steady temperature is normal for some hours: be more patient without the real timestamp.
-    return row.changedAt ? { h: (Date.now() - row.changedAt) / 3600000, limit: Math.max(24, Number(this._config.dead_after)) } : null;
+    return row.changedAt ? { h: (Date.now() - row.changedAt) / 3600000, limit: Math.max(24, Number(this._config.dead_after)), more: row.atLeast ? '> ' : '' } : null;
   }
 
   _show() {
@@ -500,7 +501,7 @@ class BatteryRowsCard extends HTMLElement {
       el.style.setProperty('--i', .35 + .65 * part);
       q('ha-icon').setAttribute('icon', this._hass.entities?.[row.battery]?.icon || st?.attributes.icon
         || (row.opening ? 'mdi:window-closed-variant' : ten >= 100 ? 'mdi:battery' : ten < 10 ? 'mdi:battery-outline' : `mdi:battery-${ten}`)); // the user's own icon first
-      q('.val').textContent = row.dead ? (locale?.language?.startsWith('fr') ? 'muet · ' : 'silent · ') + (silence.h < 48 ? unit(silence.h, 'hour') : unit(Math.floor(silence.h / 24), 'day'))
+      q('.val').textContent = row.dead ? (locale?.language?.startsWith('fr') ? 'muet · ' : 'silent · ') + silence.more + (silence.h < 48 ? unit(silence.h, 'hour') : unit(Math.floor(silence.h / 24), 'day'))
         : row.level === null ? '—' : unit(Math.round(row.level), 'percent');
       el.title = row.dead ? `${name} : ${q('.val').textContent} (${row.level ?? '—'} %)` : name;
     }
@@ -528,8 +529,9 @@ class BatteryRowsCard extends HTMLElement {
     for (const row of this._rows) {
       const points = (data[row.temp] || []).map((p) => [(p.lu ?? p.lc) * 1000, Number.isFinite(parseFloat(p.s)) ? parseFloat(p.s) : null]);
       row.changedAt = null;
+      row.atLeast = true; // no change in the whole period: silent for that long or more
       let last = null;
-      for (const [t, v] of points) if (v !== null && v !== last) { last = v; row.changedAt = t; } // restarts repeat the value: ignored
+      for (const [t, v] of points) if (v !== null && v !== last) { row.atLeast = last === null; last = v; row.changedAt = t; } // restarts repeat the value: ignored
       const bins = prcBins(points, start, end, BRC_BINS), known = bins.filter((v) => v !== null);
       row.drawn = known.length > 0;
       if (!row.drawn) continue;
