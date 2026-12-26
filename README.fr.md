@@ -7,19 +7,21 @@
 
 Deux cartes Home Assistant compactes, une ligne par appareil : **Power Rows** montre quand chaque appareil consomme, **Battery Rows** montre le niveau des piles et repère les appareils devenus muets.
 
-![Power Rows et Battery Rows, en clair et en sombre](images/card.png)
-
-*Données simulées.*
-
 ## ✨ Fonctionnalités
 
-**Power Rows** (`custom:power-rows-card`)
+### Power Rows (`custom:power-rows-card`)
+
+![Power Rows, en clair et en sombre (données simulées)](images/power-rows.png)
+
+*Données simulées.*
 
 * **La couleur suit la charge** : noir, violet, rouge, jaune, puis blanc à la puissance nominale de chaque appareil.
 * **Lignes comparables** : même axe du temps et même échelle de hauteur, nuits ombrées.
 * **En direct** : puissance de chaque appareil et total à droite ; glissez sur les courbes pour lire un instant donné.
 
-**Battery Rows** (`custom:battery-rows-card`)
+### Battery Rows (`custom:battery-rows-card`)
+
+![Battery Rows avec un thème « verre », en clair et en sombre](images/battery-rows.png)
 
 * **Aucune liste à écrire** : tous les appareils avec un niveau de batterie en % sont trouvés automatiquement, sauf les téléphones.
 * **Niveau d'un coup d'œil** : la barre et l'icône s'effacent quand la pile se vide ; la couleur d'accent signale 40 % et moins ; les plus faibles en premier.

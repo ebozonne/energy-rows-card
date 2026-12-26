@@ -7,19 +7,21 @@
 
 Two compact Home Assistant cards, one row per device: **Power Rows** shows when each device draws power, **Battery Rows** shows battery levels and spots the devices that have gone silent.
 
-![Power Rows and Battery Rows, light and dark](images/card.png)
-
-*Simulated data.*
-
 ## ✨ Features
 
-**Power Rows** (`custom:power-rows-card`)
+### Power Rows (`custom:power-rows-card`)
+
+![Power Rows, light and dark (simulated data)](images/power-rows.png)
+
+*Simulated data.*
 
 * **Color follows the load**: black, violet, red, yellow, then white at the rated power of each device.
 * **Comparable rows**: one time axis and one height scale for all, nights shaded.
 * **Live**: current power of each device and total on the right; slide over the curves to read any moment.
 
-**Battery Rows** (`custom:battery-rows-card`)
+### Battery Rows (`custom:battery-rows-card`)
+
+![Battery Rows with a glass theme, light and dark](images/battery-rows.png)
 
 * **No list to write**: every device with a battery level in % is found automatically, except phones.
 * **Level at a glance**: the bar and the icon fade as the battery drains; the accent color marks 40 % and below; lowest levels first.
